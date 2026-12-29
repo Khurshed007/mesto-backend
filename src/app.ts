@@ -1,4 +1,3 @@
-
 import express from 'express';
 import mongoose from 'mongoose';
 import cookieParser from 'cookie-parser';
@@ -43,10 +42,16 @@ app.use(cors({
 
 app.use(requestLogger);
 
+// Crash-test для проверки автоматического перезапуска через PM2
+app.get('/crash-test', () => {
+  setTimeout(() => {
+    throw new Error('Сервер сейчас упадёт');
+  }, 0);
+});
+
 // Публичные маршруты
 app.post('/signup', signupValidation, createUser);
 app.post('/signin', signinValidation, login);
-
 // Защищённые маршруты
 app.use(auth);
 
