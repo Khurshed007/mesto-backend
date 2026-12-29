@@ -1,0 +1,26 @@
+# Logs
+logs/
+*.log
+npm-debug.log*
+error.log
+request.log
+
+# Dependencies
+node_modules/
+.npm/
+
+# IDE and OS
+.DS_Store
+.idea/
+.vscode/
+
+# Environment variables
+.env*
+!.env.example
+!.env.deploy.example
+
+# TypeScript build
+dist/
+
+# Coverage
+coverage/
